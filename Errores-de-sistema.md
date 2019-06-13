@@ -23,4 +23,4 @@ Revisar en los logs, poniendolo en nivel **Info** con *log:manage --level=debug*
 Esperar un rato. La siguiente llamada al cron deberia solucionarlo. Al parecer llamar al cron por AJAX no es suficiente.
 
 #### Un usuario nuevo trata de logearse y le tira Internal Server Error. Además en los logs aparece **OCP\Files\NotFoundException**
-Puede haber ocurrido un error al crear el usuario. Lo mejor es eliminarlo y volver a crearlo. Ojo que hay que tener en cuenta el problema 7 en caso de reutilizar el nombre de usuario.
+Puede haber ocurrido un error al crear el usuario. Lo mejor es eliminarlo y volver a crearlo.
