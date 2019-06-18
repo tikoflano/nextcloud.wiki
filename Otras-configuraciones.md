@@ -1,3 +1,17 @@
+# Modificar/agregar configuraciones a docker-compose
+Si se quiere modificar alguna de las configuraciones se puede agregar un archivo de configuración de docker-compose en la carpeta `/home/nextcloud/custom` con las directivas necesarias (https://docs.docker.com/compose/extends/). Estos archivos son ignorados por el control de versiones, por lo que hay que respaldarlos de manera manual. Por ejemplo, para hacer que la base de datos sea accesible remotamente se puede crear el archivo `/home/nextcloud/custom/docker-compose.mysql.yml` con el siguiente contenido:
+
+```
+version: '3'
+
+services:
+    database:
+        ports:
+            - 3306:3306
+```
+
+Recuerde modificar la variable de entorno `COMPOSE_FILE` como aparece en las instrucciones de [instalación](Instalación). Se debe agregar incluyendo `custom/` (`custom/docker-compose.mysql.yml` en el ejemplo). Recuerde que se debe reiniciar el sistema con `docker-compose up -d` para que los cambios hagan efecto.
+
 # Usar certificado propio
 - Eliminar la variables de entorno `LETSENCRYPT_*` de los archivos `docker-compose.*.yml` que corresponda.
 - Copiar en `/home/nextcloud/data/proxy/certs/` los archivos .crt y .key que componen el certificado. El nombre de estos archivos debe ser exactamente igual al nombre del `VIRTUAL_HOST` del servicio, terminado con .crt y .key
