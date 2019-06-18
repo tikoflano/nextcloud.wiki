@@ -1,0 +1,3 @@
+Si se cambia algun parámetro del archivo `.env` es necesario reconstruir los contenedores con el comando `docker-compose up -d --force-recreate <SERVICIO A REINICIAR>`, si no se especifica un `<SERVICIO A REINICIAR>` se reiniciarán todos.
+
+En caso de cambiar el valor de `<SUBNET>` se debe eliminar manualmente la red actual. Para esto se deben parar los contenedores con `docker-compose stop` y luego eliminar la red con `docker network rm nextcloud_default`. Luego al hacer `docker-compose up -d` se recreará la red en el nuevo rango definido en `<SUBNET>`.
