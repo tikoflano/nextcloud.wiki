@@ -1,2 +1,2 @@
-#NextCloud
+# Nextcloud
 [Instalación](Instalación)
