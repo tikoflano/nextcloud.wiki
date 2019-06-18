@@ -1,2 +1,2 @@
 # Indice
-[Instalación](Instalación)
+* [Instalación](Instalación)
