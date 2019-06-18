@@ -5,7 +5,7 @@
   - Editar el archivo `vim /etc/selinux/config` y dejando `SELINUX=permissive` para mantener los cambios al reiniciar el servidor. Este cambio lo toma solo al reiniciar el servidor, por lo que es necesario el paso anterior.
 - Habilitar el servicio de Docker para que se ejecute la reiniciar el servidor `systemctl enable docker` 
 - Descargar el repositorio con `git clone https://github.com/tikoflano/nextcloud.git /home/nextcloud`
-- Para facilitar la ejecución de los comandos de docker-compose es mejor editar el archivo `vim ~/.bash_profile` y agregar la siguiente variable de entorno, separando los archivos `docker-compose.*.yml` que se usen con un `:`:
+- Para facilitar la ejecución de los comandos de docker-compose es mejor editar el archivo `vim ~/.bash_profile` y agregar la siguiente variable de entorno, separando los archivos `docker-compose.*.yml` (ver [servicios adicionales](Servicios-adicionales)) que se usen con `:` (dos puntos):
   ```
   COMPOSE_FILE=docker-compose.yml:<OTROS ARCHIVOS docker-compose.*.yml A USAR>
   
