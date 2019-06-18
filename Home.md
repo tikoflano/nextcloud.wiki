@@ -14,7 +14,7 @@
 * [Instalación](Instalación)
 * [Instalación](Instalación)
 * [Errores conocidos](Errores-conocidos)
-  * [Errores de Sistema](Errores-de-Sistema)
-  * [Errores de Nextcloud](Errores-de-Nextcloud)
-  * [Errores de Onlyoffice](Errores-de-Onlyoffice)
+  * [Errores de Sistema](Errores-conocidos#errores-de-sistema)
+  * [Errores de Nextcloud](Errores-conocidos#errores-de-nextcloud)
+  * [Errores de Onlyoffice](Errores-conocidos#errores-de-onlyoffice)
 
