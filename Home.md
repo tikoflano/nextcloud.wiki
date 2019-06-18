@@ -1,1 +1,1 @@
-<a name="Instalación"/>Instalación</a>
+[Instalación](Instalación)
