@@ -1,4 +1,4 @@
-# Indice
+# Tabla de contenidos
 * [Instalación](Instalación)
 * [Servicios adicionales](Servicios-adicionales)
   * [Editor de documentos](Servicios-adicionales#editor-de-documentos)
