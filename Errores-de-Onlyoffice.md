@@ -1,2 +1,0 @@
-#### Al subir una hoja de cálculo con reportes con gráficos los datos de referencia no los toma bien lo cual hace que le gráfico no muestre la información correcta
-No hay una solución conocida a este problema
