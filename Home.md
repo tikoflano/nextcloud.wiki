@@ -1,2 +1,2 @@
-# Nextcloud
+# Indice
 [Instalación](Instalación)
