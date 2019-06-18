@@ -10,4 +10,4 @@ Una vez que Nextcloud esté instalado se puede ejecutar el comando `docker-compo
   - Instalar/actualizar las apps por defecto definidas en el archivo `.env`
   - Limitar el uso solo para admin de las apps definidas en el archivo `.env`
   
-Cada vez que se ejecuta este comando se ejecutan todas estas tareas por lo que se sobreescribirán los cambios hechos manualmente si es necesario. En caso de tener una ap pdeshabilitada, este comando la actualizará pero no la habilitará.
+Cada vez que se ejecuta este comando se ejecutan todas estas tareas por lo que se sobreescribirán los cambios hechos manualmente si es necesario. En caso de tener una app deshabilitada, este comando la actualizará pero no la habilitará.
