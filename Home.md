@@ -17,6 +17,7 @@
   * [Modificar/agregar configuraciones a docker-compose](Otras-configuraciones#modificaragregar-configuraciones-a-docker-compose)
   * [Usar certificado propio](Otras-configuraciones#usar-certificado-propio)
   * [Agregar extensiones editables en el navegador](Otras-configuraciones#agregar-extensiones-editables-en-el-navegador)
+  * [Agregar extensiones PHP a Nextcloud](Otras-configuraciones#agregar-extensiones-php-a-nextcloud)
 * [Ejecutar comandos de Nextcloud](Ejecutar-comandos-de-Nextcloud)
 * [Errores conocidos](Errores-conocidos)
   * [Errores de Sistema](Errores-conocidos#errores-de-sistema)
