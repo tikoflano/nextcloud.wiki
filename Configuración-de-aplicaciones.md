@@ -11,3 +11,8 @@ location /sites/ {
   proxy_pass http://<NEXTCLOUD_SUBDOMAIN>.<DOMAIN>/;
 }
 ```
+
+# Files From Mail
+Copiar el archivo al servidor de correo
+Agregar redireccion
+Agregar shebang y hacer ejecutable
