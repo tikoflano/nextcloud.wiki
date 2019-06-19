@@ -14,6 +14,7 @@
 * [Configuración de aplicaciones](Configuración-de-aplicaciones)
   * [Pico CMS](Configuración-de-aplicaciones#pico-cms)
 * [Otras configuraciones](Otras-configuraciones)
+  * [Modificar/agregar configuraciones a docker-compose](Otras-configuraciones#modificaragregar-configuraciones-a-docker-compose)
   * [Usar certificado propio](Otras-configuraciones#usar-certificado-propio)
   * [Agregar extensiones editables en el navegador](Otras-configuraciones#agregar-extensiones-editables-en-el-navegador)
 * [Ejecutar comandos de Nextcloud](Ejecutar-comandos-de-Nextcloud)
