@@ -27,6 +27,12 @@ Esperar un rato. La siguiente llamada al cron deberia solucionarlo. Al parecer l
 #### Un usuario nuevo trata de logearse y le tira Internal Server Error. Además en los logs aparece **OCP\Files\NotFoundException**
 Puede haber ocurrido un error al crear el usuario. Lo mejor es eliminarlo y volver a crearlo.
 
+#### Al deslogearse se queda cargando la página
+Simplemente actualizar la página y aparecerá como deslogeado
+
+### Al logearse vuelve a aparecer el formulario para logearse
+A veces pasa, hay que logearse 2 veces
+
 # Errores de Onlyoffice
 #### Al subir una hoja de cálculo con reportes con gráficos los datos de referencia no los toma bien lo cual hace que le gráfico no muestre la información correcta
 No hay una solución conocida a este problema
