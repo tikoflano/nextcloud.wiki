@@ -13,6 +13,7 @@
   * [Migrar](Respaldos#migrar)
 * [Configuración de aplicaciones](Configuración-de-aplicaciones)
   * [Pico CMS](Configuración-de-aplicaciones#pico-cms)
+  * [Files From Mail](Configuración-de-aplicaciones#files-from-mail)
 * [Otras configuraciones](Otras-configuraciones)
   * [Modificar/agregar configuraciones a docker-compose](Otras-configuraciones#modificaragregar-configuraciones-a-docker-compose)
   * [Usar certificado propio](Otras-configuraciones#usar-certificado-propio)
