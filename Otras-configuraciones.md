@@ -33,3 +33,5 @@ Esto hará que los archivos terminados en `.ext` y `.ext2` sean abiertos por el 
 
 # Agregar extensiones PHP a Nextcloud
 A veces es necesario agregar extensiones de PHP a Nextcloud para el uso de algunas apps. Para agregar extensiones se deben seguir las instrucciones indicadas en https://hub.docker.com/_/php/ en la sección **How to install more PHP extensions**. Para ver el listado de extensiones PHP actualmente activadas se puede usar el comando `docker-compose exec nextcloud php -m`
+
+Los cambios que se hagan a los contenedores se pierden al eliminarlos, por lo tanto para hacer permanentes los cambios hay que considerar lo indicado en [Modificar/agregar configuraciones a docker-compose](Otras-configuraciones#modificaragregar-configuraciones-a-docker-compose)
