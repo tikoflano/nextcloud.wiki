@@ -13,6 +13,4 @@ location /sites/ {
 ```
 
 # Files From Mail
-Copiar el archivo al servidor de correo
-Agregar redireccion
-Agregar shebang y hacer ejecutable
+Hay que seguir las instrucciones indicadas en https://github.com/nextcloud/files_frommail. Sin embargo hay que tomar en cuenta que cuando se hace en cPanel no se puede especificar el comando PHP para ejecutar el archivo en la redirección, por lo que el archivo **NextcloudMailCatcher.php** debe ser ejecutable con `chmod +x /home/<USUARIO>/NextcloudMailCatcher.php` y luego hay que agregar el *shebang* (`#!/usr/local/bin/php` o donde sea que este el ejecutable de PHP) al inicio de este archivo para que se ejecute con PHP.
