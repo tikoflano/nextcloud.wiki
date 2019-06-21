@@ -1,5 +1,7 @@
 # Modificar/agregar configuraciones a docker-compose
-Si se quiere modificar alguna de las configuraciones se puede agregar un archivo de configuración de docker-compose en la carpeta `/home/nextcloud/custom` con las directivas necesarias (https://docs.docker.com/compose/extends/). Estos archivos son ignorados por el control de versiones, por lo que hay que respaldarlos de manera manual. Por ejemplo, para hacer que la base de datos sea accesible remotamente se puede crear el archivo `/home/nextcloud/custom/docker-compose.mysql.yml` con el siguiente contenido:
+Si se quiere modificar alguna de las configuraciones se puede agregar un archivo de configuración de docker-compose en la carpeta `/home/nextcloud/custom` con las directivas necesarias (https://docs.docker.com/compose/extends/). Estos archivos son ignorados por el control de versiones, por lo que hay que respaldarlos de manera manual. 
+
+Por ejemplo, para hacer que la base de datos sea accesible remotamente se puede crear el archivo `/home/nextcloud/custom/docker-compose.mysql.yml` con el siguiente contenido:
 
 ```
 version: '3'
@@ -10,7 +12,27 @@ services:
             - 3306:3306
 ```
 
-Recuerde modificar la variable de entorno `COMPOSE_FILE` como aparece en las instrucciones de [instalación](Instalación). Se debe agregar incluyendo `custom/` (`custom/docker-compose.mysql.yml` en el ejemplo). Recuerde que se debe reiniciar el sistema con `docker-compose up -d` para que los cambios hagan efecto.
+Otro ejemplo interesante es querer cambiar la imagen con la cual se crean los contenedores, por ejemplo para que incluya alguna librería, script, software o extensión PHP adicional que use esta instalación de Nextcloud. En el siguiente ejemplo se muestran los archivos que hay que crear para agregar la extensión de PHP *mailparse* a las imágenes:
+
+**/home/nextcloud/custom/Dockerfile-Nextcloud**
+```
+FROM nextcloud:latest
+RUN pecl install mailparse \
+    && docker-php-ext-enable mailparse
+```
+**/home/nextcloud/custom/docker-compose.nextcloud.yml**
+```
+version: '3'
+
+services:
+    nextcloud:
+        image: nextcloud-custom
+        build:
+            context: ./custom
+            dockerfile: Dockerfile-Nextcloud
+```
+
+Recuerde modificar la variable de entorno `COMPOSE_FILE` como aparece en las instrucciones de [instalación](Instalación). Se debe agregar incluyendo `custom/` (`custom/docker-compose.mysql.yml` en el primer ejemplo). Recuerde que se debe volver a levantar los contenedores con `docker-compose up -d` para que los cambios hagan efecto.
 
 # Usar certificado propio
 - Eliminar la variables de entorno `LETSENCRYPT_*` de los archivos `docker-compose.*.yml` que corresponda.
@@ -34,4 +56,4 @@ Esto hará que los archivos terminados en `.ext` y `.ext2` sean abiertos por el 
 # Agregar extensiones PHP a Nextcloud
 A veces es necesario agregar extensiones de PHP a Nextcloud para el uso de algunas apps. Para agregar extensiones se deben seguir las instrucciones indicadas en https://hub.docker.com/_/php/ en la sección **How to install more PHP extensions**. Para ver el listado de extensiones PHP actualmente activadas se puede usar el comando `docker-compose exec nextcloud php -m`
 
-Los cambios que se hagan a los contenedores se pierden al eliminarlos, por lo tanto para hacer permanentes los cambios hay que considerar lo indicado en [Modificar/agregar configuraciones a docker-compose](Otras-configuraciones#modificaragregar-configuraciones-a-docker-compose)
+Los cambios que se hagan a los contenedores se pierden al eliminarlos, por lo tanto para hacer permanentes los cambios hay que considerar lo indicado en [Modificar/agregar configuraciones a docker-compose](Otras-configuraciones#modificaragregar-configuraciones-a-docker-compose).
