@@ -17,6 +17,9 @@ No se ha espcificado que editor de documentos usar. Para esto hay que definirlo 
 #### No se logra la comunicación entre los contenedores. El ping o curl tira *no route to host*
 No se ha agregado [SUBNET] al firewall. Ver instalación.
 
+#### El contenedor del antivirus se detiene y los logs muestran "*7 Killed clamd*"
+Lo más probable es que sea falta de memoria del servidor. Se recomienda al menos 2GB. Ver https://github.com/mko-x/docker-clamav/issues/17
+
 # Errores de Nextcloud
 #### No se muestran las apps. Aparece un mensaje diciendo **"No apps found for your version"** y no muestra el botón par actualizar las apps.
 Revisar en los logs, poniendolo en nivel **Info** con *log:manage --level=debug* desde la app **OCC Web**. En caso de ser un tiemout puede significar que por la red se esta tardando demasiado en descargar el listado de apps (~3MB).  
