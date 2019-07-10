@@ -33,11 +33,11 @@ Se deben levantar los servicios definidos en `docker-compose.dbrestore.yml`. Est
 * Agregar `docker-compose.dbrestore.yml` a `~/.bash_profile` y volver a cargar este archivo con `source ~/.bash_profile`
 * Poner Nextcloud en modo en mantención con `docker-compose exec --user www-data nextcloud php occ maintenance:mode --on`
 * Importar el respaldo que se quiera usar con `gunzip < data/db_backup/<RESPALDO>.nextcloud.sql.gz | docker-compose exec -T dbrestore mysql`
-* Definir las tablas que se quieren restaurar con `docker-compose exec dbrestore sh -c 'mysqldump nextcloud $(mysql -D nextcloud -Bse "SHOW TABLES LIKE \"<PATRÓN DE BÚSQUEDA>\"")'` > partial_dump.sql
+* Definir las tablas que se quieren restaurar con `docker-compose exec dbrestore sh -c 'mysqldump nextcloud $(mysql -D nextcloud -Bse "SHOW TABLES LIKE \"<PATRÓN DE BÚSQUEDA>\"")' > partial_dump.sql`
 * Restaurar las tablas con `cat partial_dump.sql | docker-compose exec -T database mysql -unextcloud -p<PASSWORD> nextcloud`
 * Quitar el modo en mantención con `docker-compose exec --user www-data nextcloud php occ maintenance:mode --off`
 * Quitar `docker-compose.dbrestore.yml` de `~/.bash_profile` y volver a cargar este archivo con `source ~/.bash_profile`
-* Eliminar imágenes, contenedores y volúmenes que ya no se usan con `docker-compose up -d --remove-orphans && docker system prune -af`
+* Eliminar archivos, imágenes, contenedores y volúmenes que ya no se usan con `docker-compose up -d --remove-orphans && docker system prune -af && rm -f partial_dump.sql`
 
 ## Migrar
 Si se quiere mover todo el sistema a un nuevo servidor se pueden seguir los siguientes pasos:
