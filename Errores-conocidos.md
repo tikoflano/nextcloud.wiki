@@ -20,6 +20,9 @@ No se ha agregado [SUBNET] al firewall. Ver instalación.
 #### El contenedor del antivirus se detiene y los logs muestran "*7 Killed clamd*"
 Lo más probable es que sea falta de memoria del servidor. Se recomienda al menos 2GB. Ver https://github.com/mko-x/docker-clamav/issues/17
 
+#### Docker compose muestar un mensaje _WARNING: Found orphan containers (<CONTENEDOR>) for this project_
+Esto ocurre cuando hay algún cambio en algún docker-compose.yml y ahora el contenedor en cuestión no esta ligado a ningún servicio definido en estos archivos. Puede ser que el servicio ya no exista ni se use por lo que se puede eliminar el contenedor, o puede ser que ahora esté definido en otro archivo docker-compose.*.yml por lo que se debe actualizar la variable `COMPOSE_FILE` en el archivo `~/.bash_profile`.
+
 # Errores de Nextcloud
 #### No se muestran las apps. Aparece un mensaje diciendo **"No apps found for your version"** y no muestra el botón par actualizar las apps.
 Revisar en los logs, poniendolo en nivel **Info** con *log:manage --level=debug* desde la app **OCC Web**. En caso de ser un tiemout puede significar que por la red se esta tardando demasiado en descargar el listado de apps (~3MB).  
@@ -33,10 +36,10 @@ Puede haber ocurrido un error al crear el usuario. Lo mejor es eliminarlo y volv
 #### Al deslogearse se queda cargando la página
 Simplemente actualizar la página y aparecerá como deslogeado
 
-### Al logearse vuelve a aparecer el formulario para logearse
+#### Al logearse vuelve a aparecer el formulario para logearse
 A veces pasa, hay que logearse 2 veces
 
-### No carga los archivos CSS.
+#### No carga los archivos CSS.
 Si al intentar cargarlos tira un error 404, se debe verificar en modo incógnito el correcto funcionamiento. En ese caso es problema de caché.
 
 # Errores de Onlyoffice
