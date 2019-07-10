@@ -6,7 +6,7 @@
   * [phpMyAdmin ](Servicios-adicionales#phpmyadmin-docker-composephpmyadminyml)
 * [Configuración por defecto](Configuración-por-defecto)
 * [Cambiar parámetros](Cambiar-parámetros)
-* [Actualizar los servicios](Actualizar)
+* [Actualizar](Actualizar)
 * [Respaldos](Respaldos)
   * [Respaldar](Respaldos#respaldar)
   * [Restaurar](Respaldos#restaurar)
