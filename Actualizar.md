@@ -6,7 +6,7 @@ En caso de que aparezca un error diciendo que hay un conflicto. Se debe eliminar
 
 Una vez terminada la actualización se debe ejecutar `docker-compose exec --user www-data nextcloud php occ maintenance:mode --off` y revisar el correcto funcionamiento del sistema.
 
-Se recomienda eliminar el caché para este sitio ya que de lo contrario han habido casos de que presenta problemas como páginas que no habren o que no carga los CSS y el sitio se ve mal. Lo mejor es usar el modo incógnito del navegador.
+Se recomienda eliminar el caché para este sitio ya que de lo contrario han habido casos de que presenta problemas como páginas que no habren o que no carga los CSS y el sitio se ve mal. Lo mejor es usar el modo incógnito del navegador. También al parecer luego de actualizar Nextcloud se tarda unos momentos en volver a generar los archivos del frontend.
 
 Una vez que todo el sistema este arriba y funcionando correctamente se puede ejecutar el comando `docker system prune -af` para eliminar las imágenes antiguas y liberar espacio en el disco.
 
