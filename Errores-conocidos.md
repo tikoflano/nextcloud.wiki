@@ -36,6 +36,9 @@ Simplemente actualizar la página y aparecerá como deslogeado
 ### Al logearse vuelve a aparecer el formulario para logearse
 A veces pasa, hay que logearse 2 veces
 
+### No carga los archivos CSS.
+Si al intentar cargarlos tira un error 404, se debe verificar en modo incógnito el correcto funcionamiento. En ese caso es problema de caché.
+
 # Errores de Onlyoffice
 #### Al subir una hoja de cálculo con reportes con gráficos los datos de referencia no los toma bien lo cual hace que le gráfico no muestre la información correcta
 No hay una solución conocida a este problema
