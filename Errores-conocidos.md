@@ -40,7 +40,7 @@ Simplemente actualizar la página y aparecerá como deslogeado
 A veces pasa, hay que logearse 2 veces
 
 #### No carga los archivos CSS.
-Si al intentar cargarlos tira un error 404, se debe verificar en modo incógnito el correcto funcionamiento. En ese caso es problema de caché.
+Si al intentar cargarlos tira un error 404, se debe verificar en modo incógnito el correcto funcionamiento. En ese caso es problema de caché. También puede ser que no ha generado los archivos aún y hay que esperar unos 5 minutos.
 
 # Errores de Onlyoffice
 #### Al subir una hoja de cálculo con reportes con gráficos los datos de referencia no los toma bien lo cual hace que le gráfico no muestre la información correcta
