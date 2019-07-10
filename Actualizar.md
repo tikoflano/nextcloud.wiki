@@ -1,6 +1,6 @@
 Lo primero es dejar Nextcloud en *modo en mantención* con el comando `docker-compose exec --user www-data nextcloud php occ maintenance:mode --on`.
 
-Se debe traer la última versión de los archivos de este repositorio con `git pull`. Luego se debe ejecutar el comando `docker-compose pull && docker-compose up -d`. Esto descargará las últimas imágenes y actualizará los contenedores. Como la información se encuentra en volúmenes y en carpetas vinculadas al host, no se pierde nada de información. 
+Se debe traer la última versión de los archivos de este repositorio con `git pull`. Luego se debe ejecutar el comando `docker-compose pull && docker-compose up -d`. Esto descargará las últimas imágenes y actualizará los contenedores. Como la información se encuentra en volúmenes y en carpetas vinculadas al host, no se pierde nada de información. Una vez terminada la actualización se debe ejecutar `docker-compose exec --user www-data nextcloud php occ maintenance:mode --off` y revisar el correcto funcionamiento del sistema.
 
 Una vez que todo el sistema este arriba y funcionando correctamente se puede ejecutar el comando `docker system prune -af` para eliminar las imágenes antiguas y liberar espacio en el disco.
 
