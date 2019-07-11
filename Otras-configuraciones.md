@@ -41,7 +41,7 @@ Recuerde modificar la variable de entorno `COMPOSE_FILE` como aparece en las ins
 Con esto el contendor proxy generará el virtualhost correspondiente para que use el certificado.
 
 # Agregar extensiones editables en el navegador
-Para agregar extensiones de archivos que puedan ser editadas en el editor integrado (aplicación *Text editor (files_texteditor)*) se debe crear el archivo `vim/home/nextcloud/data/nextcloud/config/mimetypemapping.json` y agregar extensiones siguiendo el formato:
+Para agregar extensiones de archivos que puedan ser editadas en el editor integrado (aplicación *Text editor (files_texteditor)*) se debe crear el archivo `vim /home/nextcloud/data/nextcloud/config/mimetypemapping.json` y agregar extensiones siguiendo el formato:
 
 ```
 {
