@@ -27,7 +27,33 @@ Lo más probable es que sea falta de memoria del servidor. Se recomienda al meno
 Esto ocurre cuando hay algún cambio en algún docker-compose.yml y ahora el contenedor en cuestión no esta ligado a ningún servicio definido en estos archivos. Puede ser que el servicio ya no exista ni se use por lo que se puede eliminar el contenedor, o puede ser que ahora esté definido en otro archivo docker-compose.*.yml por lo que se debe actualizar la variable `COMPOSE_FILE` en el archivo `~/.bash_profile`.
 
 #### Las solicitudes web son rechazadas por CORS
-Hay que habilitar CORS en el proxy, ver https://github.com/jwilder/nginx-proxy/issues/804.
+Hay que habilitar CORS en el proxy, ver https://github.com/jwilder/nginx-proxy/issues/804. A continuación se muestra una configuración por defecto que habilita CORS para su uso con KeeWeb. 
+
+Para usarlo se debe crear el archivo `/var/lib/docker/volumes/nextcloud_proxy_vhost/_data/<VIRTUALHOST>_location` con el siguiente contenido
+
+```
+if ($request_method = 'OPTIONS') {
+        add_header 'Access-Control-Allow-Origin' '*';
+        add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS, HEAD, PUT';
+        #
+        # Custom headers and headers various browsers *should* be OK with but aren't
+        #
+        add_header 'Access-Control-Allow-Headers' 'DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization,Destination,Overwrite';
+        #
+        # Tell client that this pre-flight info is valid for 20 days
+        #
+        add_header 'Access-Control-Max-Age' 1728000;
+        add_header 'Content-Type' 'text/plain; charset=utf-8';
+        add_header 'Content-Length' 0;
+        return 204;
+}
+if ($request_method ~ ^(GET|POST|PUT|HEAD)$) {
+        add_header 'Access-Control-Allow-Origin' '*';
+        add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS, HEAD, PUT';
+        add_header 'Access-Control-Allow-Headers' 'DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization,Destination,Overwrite';
+        add_header 'Access-Control-Expose-Headers' 'Content-Length,Content-Range';
+}
+```
 
 # Errores de Nextcloud
 #### No se muestran las apps. Aparece un mensaje diciendo **"No apps found for your version"** y no muestra el botón par actualizar las apps.
