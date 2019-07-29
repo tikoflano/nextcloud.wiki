@@ -1,5 +1,5 @@
 - Instalar Vim, Git y Docker con `yum install -y vim git docker`
-- Instalar Docker Compose con `curl -L "https://github.com/docker/compose/releases/download/1.24.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose && chmod +x /usr/local/bin/docker-compose`
+- Instalar Docker Compose con `curl -L "https://github.com/docker/compose/releases/download/1.24.1/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose && chmod +x /usr/local/bin/docker-compose`
 - Dejar SELinux en modo permisivo:
   - Ejecutar `setenforce 0`. Este cambio se pierde al reiniciar el servidor, por lo que es necesario el paso siguiente.
   - Editar el archivo `vim /etc/selinux/config` y dejando `SELINUX=permissive` para mantener los cambios al reiniciar el servidor. Este cambio lo toma solo al reiniciar el servidor, por lo que es necesario el paso anterior.
