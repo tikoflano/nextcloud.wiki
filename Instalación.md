@@ -17,3 +17,9 @@
 - Editar el archivo de configuracion `vim /home/nextcloud/.env` con los valores que se quieran usar
 - Se debe habilitar la comunicación entre contenedores en el firewall con `firewall-cmd --permanent --zone=public --add-rich-rule='rule family=ipv4 source address=<SUBNET> accept'`, luego reiniciar el firewall y docker con `systemctl restart firewalld && systemctl restart docker`.
 - Ingresar a la carpeta `cd /home/nextcloud` y levantar los servicios con `docker-compose up -d`
+
+## Configuración DNS
+Se deben agregar los siguientes registros DNS:
+
+* <NEXTCLOUD_SUBDOMAIN> A <IP_DEL_SERVIDOR>
+* <DOCUMENT_EDITOR_SUBDOMAIN> A <IP_DEL_SERVIDOR> (en caso de usar el editor)
