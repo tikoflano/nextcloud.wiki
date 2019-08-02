@@ -17,5 +17,5 @@ Si se usa este servicio se configura automáticamente Nextcloud para que use ese
 # phpMyAdmin (`docker-compose.phpmyadmin.yml`)
 Se puede acceder a phpMyAdmin desde la IP del servidor con el puerto 8080. Se usan los datos de acceso definidos en el archivo `.env`. La conexión a phpMyAdmin no usa SSL.
 
-# Antivirus
+# Antivirus (`docker-compose.antivirus.yml`)
 Permite usar la app antivirus para evitar subir archivos maliciosos o detectar los ya subidos.
