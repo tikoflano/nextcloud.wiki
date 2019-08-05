@@ -6,7 +6,7 @@ La información que se debe respaldar se encuentra en `/home/nextcloud/data`:
 
 *  `/home/nextcloud/data/db_backup`
 
-  Contiene los dumps realizados por el contenedor *database-backup*.
+  Contiene los dumps realizados por el contenedor *database-backup* en caso de usarlo.
 
 * `/home/nextcloud/data/proxy`
 
@@ -16,7 +16,14 @@ La información que se debe respaldar se encuentra en `/home/nextcloud/data`:
 
   Modificaciones personalizadas que se hayan realizado a la configuración del sistema ([Más información](Otras-configuraciones#modificaragregar-configuraciones-a-docker-compose)).
 
-## Restaurar toda la base de datos
+* `/home/nextcloud/database`
+
+  Contiene todos los archivos de la base de datos. Se debe usar para hacer respaldos con algún software externo.
+
+## Respaldar usando R1Soft
+Una vez instalado R1Soft se debe crear un enlace simbólico con `ln -s /home/nextcloud/data/database/ /var/lib/mysql` y asegurarse de respaldar la ruta `/var/lib/mysql`. Además se debe agregar un archivo docker-compose custom para abrir el puerto 3306.
+
+## Restaurar toda la base de datos respaldada con `docker-compose.dbbackup.yml`
 Hay que restaurar los archivos indicados en el punto anterior. Luego tener en cuenta las siguientes consideraciones:
 
 - Confirmar que el dueño de los archivos de Nextcloud ubicados en `/home/nextcloud/data/nextcloud` tienen UID 33 ejecutando `chown -R 33 data/nextcloud/`.
@@ -25,9 +32,9 @@ Hay que restaurar los archivos indicados en el punto anterior. Luego tener en cu
   - Ver qué respaldos hay disponibles con `docker-compose exec database-backup ls /backup`
   - Restaurar alguno con `docker-compose exec database-backup /restore.sh /backup/<DUMP A USAR>`. Si se quiere usaer el último disponible, se puede usar `docker-compose exec database-backup /restore.sh /backup/latest.nextcloud.sql.gz`.
 
-  **Importante**: Ya que los dumps de la base de datos se hacen con un cron independiente al sistema que se use para respaldar la información, pueden haber inconsistencias entre lo que está en el respaldo de la base de datos y lo que realmente está en Nextcloud. En caso de que después del respaldo aparezca un mensaje diciendo que se debe actualizar la aplicación, se den ejecutar los comandos `docker-compose exec --user www-data nextcloud php occ upgrade` para actualizarla. Luego hay que re-escanear los archivos que están alojados para que los asigne a los usuarios correctos con el comando `docker-compose exec --user www-data nextcloud php occ files:scan --all`.  
+  **Importante**: En caso de usar el servicio `docker-compose.dbbackup.yml` los dumps de la base de datos se hacen con un cron independiente al sistema que se use para respaldar la información, pueden haber inconsistencias entre lo que está en el respaldo de la base de datos y lo que realmente está en Nextcloud. En caso de que después del respaldo aparezca un mensaje diciendo que se debe actualizar la aplicación, se den ejecutar los comandos `docker-compose exec --user www-data nextcloud php occ upgrade` para actualizarla. Luego hay que re-escanear los archivos que están alojados para que los asigne a los usuarios correctos con el comando `docker-compose exec --user www-data nextcloud php occ files:scan --all`.  
 
-## Restaurar algunas tablas de la base de datos
+## Restaurar algunas tablas de la base de datos respaldada con `docker-compose.dbbackup.yml`
 Se deben levantar los servicios definidos en `docker-compose.dbrestore.yml`. Esto crea una nueva instancia MySQL y un phpMyAdmin para trabajar con el proceso de restauración.
 
 * Agregar `docker-compose.dbrestore.yml` a `~/.bash_profile` y volver a cargar este archivo con `source ~/.bash_profile`
