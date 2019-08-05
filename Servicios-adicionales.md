@@ -19,3 +19,6 @@ Se puede acceder a phpMyAdmin desde la IP del servidor con el puerto 8080. Se us
 
 # Antivirus (`docker-compose.antivirus.yml`)
 Permite usar la app antivirus para evitar subir archivos maliciosos o detectar los ya subidos.
+
+# Backup (`docker-compose.dbbackup.yml`)
+Se usa para hacer SQL dumps periódicos de la base de datos.
