@@ -23,6 +23,8 @@ La información que se debe respaldar se encuentra en `/home/nextcloud/data`:
 ## Respaldar usando R1Soft
 Una vez instalado R1Soft se debe crear un enlace simbólico con `ln -s /home/nextcloud/data/database/ /var/lib/mysql` y asegurarse de respaldar la ruta `/var/lib/mysql`. Además se debe agregar un archivo docker-compose custom para abrir el puerto 3306.
 
+Al configurar el respaldo de MySQL puede aparecer un mensaje con una advertencia diciendo que la base de datos está en un dispositivo que no ha sido seleccionado para realizar copia de seguridad. Si aparece, se debe verificar que se respalda el enlace simbólico `/var/lib/mysql` e ignorar el mensaje.
+
 ## Restaurar toda la base de datos respaldada con `docker-compose.dbbackup.yml`
 Hay que restaurar los archivos indicados en el punto anterior. Luego tener en cuenta las siguientes consideraciones:
 
