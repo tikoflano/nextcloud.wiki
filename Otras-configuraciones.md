@@ -1,7 +1,7 @@
 # Modificar/agregar configuraciones a docker-compose
 Si se quiere modificar alguna de las configuraciones se puede agregar un archivo de configuración de docker-compose en la carpeta `/home/nextcloud/custom` con las directivas necesarias (https://docs.docker.com/compose/extends/). Estos archivos son ignorados por el control de versiones, por lo que hay que respaldarlos de manera manual. 
 
-Por ejemplo, para hacer que la base de datos sea accesible remotamente se puede crear el archivo `/home/nextcloud/custom/docker-compose.mysql.yml` con el siguiente contenido:
+Por ejemplo, para hacer que la base de datos sea accesible remotamente se puede crear el archivo `/home/nextcloud/custom/docker-compose.database.yml` con el siguiente contenido:
 
 ```
 version: '3'
