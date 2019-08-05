@@ -1,9 +1,6 @@
 # Tabla de contenidos
 * [Instalación](Instalación)
 * [Servicios adicionales](Servicios-adicionales)
-  * [Editor de documentos](Servicios-adicionales#editor-de-documentos)
-  * [Servidor de correos](Servicios-adicionales#servidor-de-correos-docker-composemailyml)
-  * [phpMyAdmin ](Servicios-adicionales#phpmyadmin-docker-composephpmyadminyml)
 * [Configuración por defecto](Configuración-por-defecto)
 * [Cambiar parámetros](Cambiar-parámetros)
 * [Actualizar](Actualizar)
