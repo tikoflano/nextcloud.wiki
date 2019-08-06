@@ -1,24 +1,10 @@
 ## Respaldar
-La información que se debe respaldar se encuentra en `/home/nextcloud/data`:
-* `/home/nextcloud/data/nextcloud`
-  
-  Contiene toda la información del Nextcloud, incluyendo configuraciones, apps y los archivos.
+Se deben respaldar:
 
-*  `/home/nextcloud/data/db_backup`
-
-  Contiene los dumps realizados por el contenedor *database-backup* en caso de usarlo.
-
-* `/home/nextcloud/data/proxy`
-
-  Contiene la configuración del servidor porxy, incluyendo los certificados SSL.
-
-* `/home/nextcloud/custom`
-
-  Modificaciones personalizadas que se hayan realizado a la configuración del sistema ([Más información](Otras-configuraciones#modificaragregar-configuraciones-a-docker-compose)).
-
-* `/home/nextcloud/database`
-
-  Contiene todos los archivos de la base de datos. Se debe usar para hacer respaldos con algún software externo.
+* `/home/nextcloud/data`: carpeta que contiene las bases de datos, instalación y archivos de Nextcloud y certificados SSL.
+* `/home/nextcloud/custom`: modificaciones personalizadas que se hayan realizado a la configuración del sistema ([Más información](Otras-configuraciones#modificaragregar-configuraciones-a-docker-compose)).
+* `/home/nextcloud/.env`: archivo con la configuración usada, incluyendo las contraseñas.
+* `/var/lib/mysql`: enlace simbólico a los datos de la base de datos. Usado cuando se respalda con algún software externo como R1Soft.
 
 ## Respaldar usando R1Soft
 Una vez instalado R1Soft se debe crear un enlace simbólico con `ln -s /home/nextcloud/data/database/ /var/lib/mysql` y asegurarse de respaldar la ruta `/var/lib/mysql`. Además se debe agregar un archivo docker-compose custom para abrir el puerto 3306.
