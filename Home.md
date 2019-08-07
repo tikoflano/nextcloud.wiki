@@ -8,5 +8,6 @@
 * [Configuración de aplicaciones](Configuración-de-aplicaciones)
 * [Otras configuraciones](Otras-configuraciones)
 * [Ejecutar comandos de Nextcloud](Ejecutar-comandos-de-Nextcloud)
+* [Editores de documentos](Editores-de-documentos)
 * [Errores conocidos](Errores-conocidos)
 
