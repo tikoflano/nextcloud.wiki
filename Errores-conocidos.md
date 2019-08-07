@@ -9,7 +9,7 @@
 Alguno de los servicios aún no arranca, hay que esperar unos 2 ~ 5 minutos. En caso de persistir el problema se deben ver los logs con `docker-compose logs -f --tail=20`.
 
 #### 503 al usar WebDav
-Por alguna razón algunos User-Agent no siguen correcatemente el protocolo por lo cual se pueden excluir usando la configuración del sistema llamada `csrf.optout`. Por ejemplo para ignorar el User-Agent _KeeWeb_ se puede agregar ala configuración (desde OccWeb) con `config:system:set csrf.optout 1 --value=/\\bKeeWeb\\b/`. Notar que esta configuración es un array.
+Por alguna razón algunos User-Agent no siguen correcatemente el protocolo por lo cual se pueden excluir usando la configuración del sistema llamada `csrf.optout`. Por ejemplo para ignorar el User-Agent _KeeWeb_ se puede agregar a la configuración (desde OccWeb) con `config:system:set csrf.optout 1 --value=/\\bKeeWeb\\b/`. Notar que esta configuración es un array.
 
 #### Las imágenes de Docker se descargan muy lento. 
 Es probable que sea un límite impuesto por la red por lo cual debe contactarse con el administrador de red.
