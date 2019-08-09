@@ -75,7 +75,7 @@ A veces pasa, hay que logearse 2 veces
 Si al intentar cargarlos tira un error 404, se debe verificar en modo incógnito el correcto funcionamiento. En ese caso es problema de caché. También puede ser que no ha generado los archivos aún y hay que esperar unos 5 minutos.
 
 #### Las URLs comienzan con _index.php_
-Hay que revisar que el valor de la configuración `htaccess.RewriteBase` sea "/" con el comando `config:system:get "htaccess.RewriteBase"` y luego regenerar el archivo _.htaccess_ con el comando `maintenance:update:htaccess`.
+Hay que revisar que el valor de la configuración `htaccess.RewriteBase` sea "/" con el comando `config:system:get "htaccess.RewriteBase"` y luego regenerar el archivo _.htaccess_ con el comando `maintenance:update:htaccess`. El archivo _.htaccess_ no se guarda de manera persistente, se debe volver a generar con el comando anterior si es que se borra el conenedor.
 
 # Errores de Onlyoffice
 #### Al subir una hoja de cálculo con reportes con gráficos los datos de referencia no los toma bien lo cual hace que le gráfico no muestre la información correcta
