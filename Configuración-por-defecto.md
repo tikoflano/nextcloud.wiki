@@ -5,7 +5,7 @@ Una vez que Nextcloud esté instalado se puede ejecutar el comando `docker-compo
 - Crear la carpeta *Base* del usuario admin para que sea usada de base para los nuevos usuarios. Por defecto viene vacía.
 - Hacer que el cron se ejecute periódicamente y no con las visitas de la página
 - Luego si la API de las apps está disponible:
-  - Instalar/actualizar y configurar el <DOCUMENT EDITOR> a usar
+  - Instalar/actualizar y configurar el \<DOCUMENT EDITOR> a usar
   - Instalar/actualizar y configurar el antivirus
   - Instalar/actualizar las apps por defecto definidas en el archivo `.env`
   - Limitar el uso solo para admin de las apps definidas en el archivo `.env`
